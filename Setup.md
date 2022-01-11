@@ -26,7 +26,7 @@ Run `sudo apt upgrade`
 
 `sim_vehicle.py -w`
 
-Use ctrl-C to exit the s
+Use ctrl-C to exit SITL
 
 Source: https://ardupilot.org/dev/docs/building-setup-linux.html
 
