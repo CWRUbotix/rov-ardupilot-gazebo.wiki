@@ -46,3 +46,8 @@ Navigate back to your home directory.
 `make -j4`
 
 `sudo make install`
+
+## Clone Gazebo Models
+Navigate back to your home directory.
+
+`git clone git@github.com:CWRUbotixROV/gazebo_rov.git`
