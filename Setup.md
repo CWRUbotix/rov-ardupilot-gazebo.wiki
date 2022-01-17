@@ -39,6 +39,13 @@ If you do not have your virtual environment set up, first follow the instruction
 
 Now you will create a symbolic link between these two locations. Run `ln -s <Path where OpenCV is installed> <Path of virtual environment site-packages>/cv2`. For example, the command will look something like `ln -s /usr/local/lib/python3.8/site-packages/cv2 ~/.virtualenvs/rov/lib/python3.8/site-packages/cv2`.
 
+### Test Installation
+`python`
+
+`import cv2`
+
+If there are no errors, then it has worked.
+
 ## Install Gazebo
 `curl -sSL http://get.gazebosim.org | sh`
 
