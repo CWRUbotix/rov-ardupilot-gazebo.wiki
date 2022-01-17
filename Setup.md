@@ -13,7 +13,7 @@ Run `sudo apt upgrade`
 
 If you are using a VM you may get the following message: "Media change: please insert the disc labeled...". In this case run `sudo sed -i '/cdrom/d' /etc/apt/sources.list` and rerun the previous command.
 
-`pip install numpy`
+`pip3 install numpy`
 
 ### Build OpenCV
 `git clone https://github.com/opencv/opencv.git`
@@ -26,12 +26,18 @@ If you are using a VM you may get the following message: "Media change: please i
 
 `cmake ..`
 
-Before moving on to the next step, first check the output of the `cmake` command. You should see a section titled "Python 3" with 4 lines following. You should see a folder path for "Interpreter", "Libraries", "numpy", and "install path". Scroll up through the output and look for a section title "GUI". Ensure that "GTK+" is marked as "YES". Scroll up and look for a line with "GStreamer: YES". If you have all of these lines in the output, move on to the next step of compiling OpenCV. This step may take up to an hour to run and will take a lot of CPU resources.
+Before moving on to the next step, first check the output of the `cmake` command. You should see a section titled "Python 3" with 4 lines following. You should see a folder path for "Interpreter", "Libraries", "numpy", and "install path". Take note of the "install path" which will look something like `lib/python3.8/site-packages/cv2/python3.8`. Scroll up through the output and look for a section title "GUI". Ensure that "GTK+" is marked as "YES". Scroll up and look for a line with "GStreamer: YES". If you have all of these lines in the output, move on to the next step of compiling OpenCV. This step may take up to an hour to run and will take a lot of CPU resources.
 
 `make -j4`
 
 `sudo make install`
 
+### Install OpenCV to Python Virtual Environment
+If you do not have your virtual environment set up, first follow the instructions here: https://github.com/CWRUbotixROV/rov-vision-22/wiki/Repo-Setup. Now, the python library OpenCV created needs to be copied to the virtual environment. 
+1. Find where OpenCV is installed. Take the path "install path" of the cmake output. Truncate the path so it ends with `cv2`. So, if the "install path" was `lib/python3.8/site-packages/cv2/python3.8`, then truncate it to `lib/python3.8/site-packages/cv2`. Then, add `/usr/local/` to the beginning. In this case, it would become `/usr/local/lib/python3.8/site-packages/cv2`.
+2. Find the "site-packages" folder of your virtual environment. Activate the "rov" virtual environment. Run `python3 -m site --user-site`. The output of this command is the folder.
+
+Now you will create a symbolic link between these two locations. Run `ln -s <Path where OpenCV is installed> <Path of virtual environment site-packages>/cv2`. For example, the command will look something like `ln -s /usr/local/lib/python3.8/site-packages/cv2 ~/.virtualenvs/rov/lib/python3.8/site-packages/cv2`.
 
 ## Install Gazebo
 `curl -sSL http://get.gazebosim.org | sh`
