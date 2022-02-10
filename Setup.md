@@ -50,7 +50,7 @@ If there are no errors, then it has worked.
 `curl -sSL http://get.gazebosim.org | sh`
 
 ## Set Up Ardusub
-`git clone https://github.com/ArduPilot/ardupilot.git`
+`git clone git@github.com:CWRUbotixROV/ardupilot.git`
 
 `cd ardupilot`
 
